@@ -1,13 +1,20 @@
 <?php
 // db.php
-$server = "localhost";
-$user = "root";
-$password = "root";
-$db = "comic_con_event_booking";
+$host    = 'localhost';
+$port    = '8889';
+$db      = 'comic_con_event_booking';
+$user    = 'root';
+$pass    = 'root';
 
-$d = mysqli_connect($server, $user, $password, $db);
+$dsn = "mysql:host=$host;port=$port;dbname=$db";
+$options = [
+    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES   => false,
+];
 
-if (!$d)
-{
-    die("failed: " . mysqli_connect_error());
+try {
+    $pdo = new PDO($dsn, $user, $pass, $options);
+} catch (\PDOException $e) {
+    exit('Database connection failed: ' . htmlspecialchars($e->getMessage()));
 }
